@@ -1,0 +1,50 @@
+{{> head}}
+{{> header}}
+<main class="wrap">
+
+
+
+<h1>Edit Course</h1>
+
+{{#error}}
+<p style="color:red;">{{error}}</p>
+{{/error}}
+
+
+<form method="POST" action="/admin/courses/{{course._id}}/edit">
+  <label>Title</label><br>
+  <input type="text" name="title" value="{{course.title}}" required><br><br>
+
+  <label>Level</label><br>
+  <select name="level">
+    <option value="beginner">Beginner</option>
+    <option value="intermediate">Intermediate</option>
+    <option value="advanced">Advanced</option>
+  </select><br><br>
+
+  <label>Type</label><br>
+  <select name="type">
+    <option value="WEEKEND_WORKSHOP">Weekend Workshop</option>
+    <option value="WEEKLY_BLOCK">Weekly Block</option>
+  </select><br><br>
+
+  <label>Start Date</label><br>
+  <input type="date" name="startDate" value="{{course.startDate}}"><br><br>
+
+  <label>End Date</label><br>
+  <input type="date" name="endDate" value="{{course.endDate}}"><br><br>
+
+  <label>Description</label><br>
+  <textarea name="description">{{course.description}}</textarea><br><br>
+
+  <label>
+    <input type="checkbox" name="allowDropIn" {{#course.allowDropIn}}checked{{/course.allowDropIn}}>
+    Allow drop-in booking
+  </label><br><br>
+
+  <button type="submit">Update Course</button>
+</form>
+
+</main>
+
+{{> footer}}

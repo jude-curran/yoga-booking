@@ -1,0 +1,57 @@
+{{> head}}
+{{> header}}
+
+<main class="wrap">
+
+<h1>Manage Users</h1>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#users}}
+    <tr>
+      <td>{{name}}</td>
+      <td>{{email}}</td>
+      <td>{{role}}</td>
+      <td>
+        {{#isStudent}}
+        <form action="/admin/users/{{_id}}/promote" method="post" style="display:inline;">
+          <button type="submit">Make organiser</button>
+        </form>
+        {{/isStudent}}
+
+        {{#isInstructor}}
+          {{^isCurrentUser}}
+          <form action="/admin/users/{{_id}}/demote" method="post" style="display:inline;">
+            <button type="submit">Remove organiser</button>
+          </form>
+          {{/isCurrentUser}}
+        {{/isInstructor}}
+
+        {{^isCurrentUser}}
+        <form action="/admin/users/{{_id}}/delete" method="post" style="display:inline;">
+          <button type="submit">Delete user</button>
+        </form>
+        {{/isCurrentUser}}
+
+        {{#isCurrentUser}}
+        <span class="muted">Current user</span>
+        {{/isCurrentUser}}
+      </td>
+    </tr>
+    {{/users}}
+  </tbody>
+</table>
+
+<p><a href="/admin">Back to admin</a></p>
+
+</main>
+
+{{> footer}}

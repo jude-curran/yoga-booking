@@ -1,0 +1,54 @@
+{{> head}}
+{{> header}}
+
+<main class="wrap">
+
+<h1>Participant List</h1>
+
+<p><strong>Course:</strong> {{course.title}}</p>
+
+<section>
+  <h2>Full Course Bookings</h2>
+
+  {{#hasFullCourseParticipants}}
+    <ul>
+      {{#fullCourseParticipants}}
+        <li>
+          {{name}} {{#email}}({{email}}){{/email}} - {{status}}
+        </li>
+      {{/fullCourseParticipants}}
+    </ul>
+  {{/hasFullCourseParticipants}}
+
+  {{^hasFullCourseParticipants}}
+    <p>No full-course bookings yet.</p>
+  {{/hasFullCourseParticipants}}
+</section>
+
+<section>
+  <h2>Session Bookings</h2>
+
+  {{#sessionGroups}}
+    <h3>{{startDateTime}} to {{endDateTime}}</h3>
+
+    {{#hasParticipants}}
+      <ul>
+        {{#participants}}
+          <li>
+            {{name}} {{#email}}({{email}}){{/email}} - {{status}}
+          </li>
+        {{/participants}}
+      </ul>
+    {{/hasParticipants}}
+
+    {{^hasParticipants}}
+      <p>No bookings for this session.</p>
+    {{/hasParticipants}}
+  {{/sessionGroups}}
+</section>
+
+<p><a href="/courses/{{course._id}}">Back to course</a></p>
+
+</main>
+
+{{> footer}}

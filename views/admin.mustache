@@ -1,0 +1,20 @@
+{{> head}}
+{{> header}}
+
+<main class="wrap">
+
+<h1>Admin Dashboard</h1>
+
+<p>Welcome, {{user.name}}.</p>
+<p>Your role is {{user.role}}.</p>
+
+<ul>
+  <li><a href="/admin/courses/new">Create new course</a></li>
+  <li><a href="/admin/users">Manage users</a></li>
+  <li><a href="/courses">View all courses</a></li>
+  <li><a href="/">Back to home</a></li>
+</ul>
+
+</main>
+
+{{> footer}}

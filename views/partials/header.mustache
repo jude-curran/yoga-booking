@@ -1,0 +1,32 @@
+<header class="site-header">
+  <div class="wrap">
+    🧘 Yoga Studio
+    <nav>
+      <a href="/">Home</a>
+      <a href="/courses">Courses</a>
+
+      {{#user}}
+        {{#role}}
+          {{#isInstructor}}
+            <a href="/admin">Admin</a>
+          {{/isInstructor}}
+        {{/role}}
+      {{/user}}
+
+      {{^user}}
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      {{/user}}
+
+      {{#user}}
+        <a href="/logout">Logout</a>
+      {{/user}}
+    </nav>
+
+    {{#user}}
+    <div class="user">
+      Signed in as <strong>{{name}}</strong> ({{role}})
+    </div>
+    {{/user}}
+  </div>
+</header>

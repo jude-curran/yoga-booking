@@ -1,0 +1,29 @@
+{{> head}}
+{{> header}}
+
+<main class="wrap">
+  <h1>Create New Session</h1>
+
+  <p>Course: <strong>{{course.title}}</strong></p>
+
+  {{#error}}
+  <p style="color:red;">{{error}}</p>
+  {{/error}}
+
+  <form method="POST" action="/admin/courses/{{course._id}}/sessions">
+    <label>Start date and time</label><br>
+    <input type="datetime-local" name="startDateTime" value="{{formData.startDateTime}}" required><br><br>
+
+    <label>End date and time</label><br>
+    <input type="datetime-local" name="endDateTime" value="{{formData.endDateTime}}" required><br><br>
+
+    <label>Capacity</label><br>
+    <input type="number" name="capacity" min="1" value="{{formData.capacity}}" required><br><br>
+
+    <button type="submit">Create Session</button>
+  </form>
+
+  <p><a href="/courses/{{course._id}}">Back to course</a></p>
+</main>
+
+{{> footer}}

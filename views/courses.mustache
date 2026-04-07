@@ -1,0 +1,52 @@
+{{> head}}
+{{> header}}
+
+
+
+
+
+<h1>All Courses</h1>
+
+<section>
+  <form method="GET" action="/courses">
+    <select name="level">
+      <option value="" {{^filters.level}}selected{{/filters.level}}>Any</option>
+      <option value="beginner" {{#filters.isBeginner}}selected{{/filters.isBeginner}}>Beginner</option>
+      <option value="intermediate" {{#filters.isIntermediate}}selected{{/filters.isIntermediate}}>Intermediate</option>
+      <option value="advanced" {{#filters.isAdvanced}}selected{{/filters.isAdvanced}}>Advanced</option>
+    </select>
+
+    <label>
+      Search
+      <input type="search" name="q" value="{{filters.q}}" placeholder="Title or description" />
+    </label>
+
+    <button class="btn" type="submit">Apply</button>
+    <a href="/courses">Reset</a>
+  </form>
+</section>
+
+<div class="cards">
+  {{#courses}}
+  <article class="card">
+    <h2><a href="/courses/{{id}}">{{title}}</a></h2>
+
+    <p class="muted">
+      Level: {{level}} • Type: {{type}} {{#allowDropIn}}• Drop-in OK{{/allowDropIn}}
+    </p>
+
+    <p>{{description}}</p>
+
+    <p class="muted">Dates: {{startDate}} – {{endDate}}</p>
+
+    <p class="muted">Next session: {{nextSession}} • Sessions: {{sessionsCount}}</p>
+
+    <p><a href="/courses/{{id}}">View &amp; Book</a></p>
+  </article>
+  {{/courses}}
+
+  {{^courses}}
+    <p>No courses match your filters.</p>
+  {{/courses}}
+</div>
+{{> footer}}

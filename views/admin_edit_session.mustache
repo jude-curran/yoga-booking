@@ -1,0 +1,27 @@
+{{> head}}
+{{> header}}
+
+<main class="wrap">
+  <h1>Edit Session</h1>
+
+  {{#error}}
+  <p style="color:red;">{{error}}</p>
+  {{/error}}
+
+  <form method="POST" action="/admin/sessions/{{session._id}}/edit">
+    <label>Start date and time</label><br>
+    <input type="datetime-local" name="startDateTime" value="{{session.startDateTime}}" required><br><br>
+
+    <label>End date and time</label><br>
+    <input type="datetime-local" name="endDateTime" value="{{session.endDateTime}}" required><br><br>
+
+    <label>Capacity</label><br>
+    <input type="number" name="capacity" min="1" value="{{session.capacity}}" required><br><br>
+
+    <button type="submit">Update Session</button>
+  </form>
+
+  <p><a href="/courses/{{session.courseId}}">Back to course</a></p>
+</main>
+
+{{> footer}}

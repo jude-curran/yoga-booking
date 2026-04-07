@@ -1,0 +1,88 @@
+{{> head}}
+{{> header}}
+
+<main class="wrap">
+
+
+
+<article>
+  <h1>{{course.title}}</h1>
+  <p class="muted">
+    Level: {{course.level}} • Type: {{course.type}} {{#course.allowDropIn}}• Drop-in available{{/course.allowDropIn}}
+  </p>
+  <p>{{course.description}}</p>
+  <p class="muted">Dates: {{course.startDate}} – {{course.endDate}}</p>
+
+  {{#user}}
+    {{#isInstructor}}
+    <form method="POST" action="/admin/courses/{{course.id}}/delete" style="margin-bottom: 10px;">
+      <button class="btn" style="background:red; color:white;">Delete Course</button>
+    </form>
+
+    <p><a href="/admin/courses/{{course.id}}/edit">Edit Course</a></p>
+
+    <section>
+      <p><a href="/admin/courses/{{course.id}}/sessions/new">Add session</a></p>
+      <p><a href="/admin/courses/{{course.id}}/participants">View Participants</a></p>
+    </section>
+    {{/isInstructor}}
+  {{/user}}
+
+  <section>
+    <h2>Book the full course</h2>
+    <form action="/courses/{{course.id}}/book" method="post">
+      <button class="btn primary" type="submit">Book full course</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Sessions</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Start</th>
+          <th>End</th>
+          <th>Capacity</th>
+          <th>Booked</th>
+          <th>Remaining</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#sessions}}
+        <tr>
+          <td>{{start}}</td>
+          <td>{{end}}</td>
+          <td>{{capacity}}</td>
+          <td>{{booked}}</td>
+          <td>{{remaining}}</td>
+          <td>
+            {{#allowDropIn}}
+            <form action="/sessions/{{id}}/book" method="post" style="margin-bottom: 6px;">
+              <button class="btn" type="submit">Book this session</button>
+            </form>
+            {{/allowDropIn}}
+
+            {{^allowDropIn}}
+            <span class="muted">Drop-ins disabled</span>
+            {{/allowDropIn}}
+
+            {{#user}}
+              {{#isInstructor}}
+              <p><a href="/admin/sessions/{{id}}/edit">Edit Session</a></p>
+              <form action="/admin/sessions/{{id}}/delete" method="post">
+                <button class="btn" type="submit">Delete Session</button>
+              </form>
+              {{/isInstructor}}
+            {{/user}}
+          </td>
+        </tr>
+        {{/sessions}}
+      </tbody>
+    </table>
+  </section>
+</article>
+
+</main>
+
+{{> footer}}
